@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>LinkPulse Arcade — K8s Snake</title>
+  <title>LinkPulse Arcade — K8s Snake v2 (Zero-Downtime)</title>
   <style>
     body { background: #0f172a; color: #f8fafc; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    h1 { margin-bottom: 5px; color: #38bdf8; }
+    h1 { margin-bottom: 5px; color: #22c55e; }
     p { margin-top: 0; color: #94a3b8; }
-    canvas { background: #1e293b; border: 2px solid #38bdf8; border-radius: 8px; }
+    canvas { background: #1e293b; border: 2px solid #22c55e; border-radius: 8px; }
     #score { font-size: 1.2rem; margin: 10px 0; font-weight: bold; }
   </style>
 </head>
 <body>
-  <h1>Anjali the Nagin Snake</h1>
+  <h1>K8s Snake v2 (Zero-Downtime)</h1>
   <p>Use Arrow Keys to play • Running on Kubernetes</p>
   <div id="score">Score: 0</div>
   <canvas id="game" width="400" height="400"></canvas>
@@ -49,7 +49,7 @@
 
       // Draw snake
       snake.forEach((part, i) => {
-        ctx.fillStyle = i === 0 ? "#38bdf8" : "#0284c7";
+        ctx.fillStyle = i === 0 ? "#22c55e" : "#0284c7";
         ctx.fillRect(part.x, part.y, box - 1, box - 1);
       });
 
