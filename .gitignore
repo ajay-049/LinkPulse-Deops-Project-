@@ -3,3 +3,5 @@ __pycache__/
 .env
 .venv/
 *.log
+k8s/*-secret.yaml
+k8s/*-secret.yaml

@@ -6,8 +6,6 @@ from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 
 app = FastAPI(title="LinkPulse API")
-
-# Temporary in-memory store (replaced by Redis + MySQL in Phase 2)
 url_db = {}
 
 class URLRequest(BaseModel):
@@ -16,6 +14,15 @@ class URLRequest(BaseModel):
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "hostname": os.uname().nodename}
+
+@app.get("/info")
+def app_info():
+    return {
+        "environment": os.getenv("APP_ENV", "not-set"),
+        "message": os.getenv("APP_MESSAGE", "default-message"),
+        "secret_key_loaded": bool(os.getenv("API_SECRET_KEY")),
+        "pod": os.uname().nodename,
+    }
 
 @app.post("/shorten")
 def shorten_url(req: URLRequest):
